@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofian Bourhaba - Portfolio Data Analyst</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+line-height: 1.6;
+color: #333;
+background: #f5f5f5;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* Header */
+header {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 80px 0;
+text-align: center;
+}
+
+header h1 {
+font-size: 3rem;
+margin-bottom: 10px;
+}
+
+header .subtitle {
+font-size: 1.5rem;
+opacity: 0.9;
+margin-bottom: 20px;
+}
+
+header .tags {
+display: flex;
+justify-content: center;
+gap: 15px;
+flex-wrap: wrap;
+margin-top: 20px;
+}
+
+.tag {
+background: rgba(255,255,255,0.2);
+padding: 8px 20px;
+border-radius: 25px;
+font-size: 0.9rem;
+}
+
+/* Navigation */
+nav {
+background: white;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+padding: 20px 0;
+flex-wrap: wrap;
+}
+
+nav a {
+color: #333;
+text-decoration: none;
+padding: 10px 25px;
+transition: color 0.3s;
+font-weight: 500;
+}
+
+nav a:hover {
+color: #667eea;
+}
+
+/* Section */
+section {
+background: white;
+margin: 40px 0;
+padding: 60px 40px;
+border-radius: 10px;
+box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+section h2 {
+font-size: 2.5rem;
+margin-bottom: 30px;
+color: #667eea;
+border-bottom: 3px solid #667eea;
+padding-bottom: 10px;
+}
+
+/* About */
+.about-content {
+display: grid;
+grid-template-columns: 1fr 2fr;
+gap: 40px;
+align-items: center;
+}
+
+.profile-image {
+width: 250px;
+height: 250px;
+border-radius: 50%;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 5rem;
+color: white;
+margin: 0 auto;
+}
+
+/* KPIs */
+.kpis {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+margin: 30px 0;
+}
+
+.kpi-card {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 30px;
+border-radius: 10px;
+text-align: center;
+}
+
+.kpi-card .number {
+font-size: 3rem;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.kpi-card .label {
+font-size: 1rem;
+opacity: 0.9;
+}
+
+/* Compétences */
+.competences-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 30px;
+margin-top: 30px;
+}
+
+.competence-category h3 {
+color: #667eea;
+margin-bottom: 15px;
+font-size: 1.5rem;
+}
+
+.competence-list {
+list-style: none;
+}
+
+.competence-list li {
+padding: 10px;
+margin: 5px 0;
+background: #f8f9fa;
+border-left: 4px solid #667eea;
+border-radius: 5px;
+}
+
+/* Projets */
+.projects-grid {
+display: grid;
+gap: 30px;
+margin-top: 30px;
+}
+
+.project-card {
+background: #f8f9fa;
+padding: 30px;
+border-radius: 10px;
+border-left: 5px solid #667eea;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+}
+
+.project-card h3 {
+color: #667eea;
+margin-bottom: 15px;
+font-size: 1.5rem;
+}
+
+.project-tags {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin-top: 15px;
+}
+
+.project-tag {
+background: #667eea;
+color: white;
+padding: 5px 15px;
+border-radius: 15px;
+font-size: 0.85rem;
+}
+
+/* Placeholder */
+.placeholder {
+background: #fff3cd;
+border: 2px dashed #ffc107;
+padding: 40px;
+border-radius: 10px;
+text-align: center;
+margin: 20px 0;
+}
+
+.placeholder h4 {
+color: #856404;
+margin-bottom: 10px;
+font-size: 1.3rem;
+}
+
+.placeholder p {
+color: #856404;
+font-size: 0.95rem;
+}
+
+.placeholder.dashboard {
+min-height: 500px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.placeholder.video {
+min-height: 400px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+/* Footer */
+footer {
+background: #333;
+color: white;
+text-align: center;
+padding: 30px 0;
+margin-top: 60px;
+}
+
+/* Instructions Panel */
+.instructions {
+background: #e7f3ff;
+border-left: 5px solid #2196F3;
+padding: 20px;
+margin: 20px 0;
+border-radius: 5px;
+}
+
+.instructions h4 {
+color: #1976D2;
+margin-bottom: 10px;
+}
+
+.instructions ul {
+margin-left: 20px;
+}
+
+.instructions li {
+margin: 5px 0;
+color: #333;
+}
+.project-gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.project-gallery img {
+  max-height: 200px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.image-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+.image-carousel img {
+  max-height: 250px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.image-carousel img:hover {
+  transform: scale(1.05);
+}
+
+.project-images-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.project-images-scroll img {
+  max-height: 180px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.image-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.image-scroll img {
+  height: 200px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+
+@media (max-width: 768px) {
+header h1 {
+font-size: 2rem;
+}
+
+.about-content {
+grid-template-columns: 1fr;
+}
+
+.competences-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+```
+
+</head>
+<body>
+<!-- Header -->
+<header>
+<div class="container">
+<h1>Sofian Bourhaba</h1>
+<p class="subtitle">Data Analyst | Chef de Projet Data</p>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">SQL</span>
+<span class="tag">Power BI</span>
+<span class="tag">Machine Learning</span>
+<span class="tag">Gestion de Projet</span>
+</div>
+</div>
+</header>
+
+```
+<!-- Navigation -->
+<nav>
+<ul>
+<li><a href="#about">À Propos</a></li>
+<li><a href="#competences">Compétences</a></li>
+<li><a href="#projets">Projets</a></li>
+<li><a href="#dashboards">Dashboards</a></li>
+<li><a href="#formation">Formation</a></li>
+<li><a href="#livrables">Livrables</a></li>
+</ul>
+</nav>
+
+<!-- About Section -->
+<section id="about">
+<div class="container">
+<h2>À Propos</h2>
+<div class="about-content">
+<div class="profile-image">SB</div>
+<div>
+<h3>Parcours & Motivation</h3>
+<p style="margin: 20px 0; font-size: 1.1rem; line-height: 1.8;">
+<!--  PERSONNALISER CE TEXTE -->
+Passionné par la data et les nouvelles technologies, mon parcours reflète une évolution cohérente dans l'univers de la tech. Après un BTS SIO option SISR qui m'a permis de comprendre les infrastructures systèmes et réseaux, j'ai poursuivi avec une formation en développement IA, puis spécialisé mes compétences en analyse de données.
+<br><br>
+Aujourd'hui, je combine rigueur technique, curiosité intellectuelle et capacité à transformer les données en insights actionnables. Mon objectif : contribuer à des projets data innovants tout en développant mes compétences en management d'équipe.
+</p>
+
+<div class="kpis">
+<div class="kpi-card">
+<div class="number">10</div>
+<div class="label">Projets Réalisés</div>
+</div>
+<div class="kpi-card">
+<div class="number">6+</div>
+<div class="label">Technologies Maîtrisées</div>
+</div>
+<div class="kpi-card">
+<div class="number">3</div>
+<div class="label">Formations Complétées</div>
+</div>
+<div class="kpi-card">
+<div class="number">100%</div>
+<div class="label">Projets Terminés</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Compétences Section -->
+<section id="competences">
+<div class="container">
+<h2>Compétences</h2>
+
+<h3 style="color: #667eea; margin: 30px 0 20px 0; font-size: 1.8rem;">7 Compétences Clés pour Aéroworld</h3>
+<div class="competences-grid">
+<div class="competence-category">
+<h3> Analyse & Veille</h3>
+<ul class="competence-list">
+<li><strong>Veille métier et technologique</strong> - Suivi actif des tendances data et outils émergents</li>
+<li><strong>Identifier les besoins métier</strong> - Comprendre objectifs et enjeux business</li>
+</ul>
+</div>
+
+<div class="competence-category">
+<h3> Gestion de Projet</h3>
+<ul class="competence-list">
+<li><strong>Cahier des charges fonctionnel</strong> - Cadrage des besoins et solutions</li>
+<li><strong>Organiser un projet data</strong> - Méthodologies agiles et outils de gestion</li>
+</ul>
+</div>
+
+<div class="competence-category">
+<h3> Accompagnement</h3>
+<ul class="competence-list">
+<li><strong>Accompagner les équipes</strong> - Formation et prise en main des outils</li>
+<li><strong>Formaliser la documentation</strong> - Procédures claires et fiables</li>
+</ul>
+</div>
+
+<div class="competence-category">
+<h3> Posture Professionnelle</h3>
+<ul class="competence-list">
+<li><strong>Posture de consultant</strong> - Challenge des besoins, conseil expert</li>
+</ul>
+</div>
+</div>
+
+<h3 style="color: #667eea; margin: 40px 0 20px 0; font-size: 1.8rem;">Compétences Techniques</h3>
+<div class="competences-grid">
+<div class="competence-category">
+<h3> Langages & Outils</h3>
+<ul class="competence-list">
+<li>Python (pandas, numpy, matplotlib, scikit-learn)</li>
+<li>SQL (requêtes complexes, optimisation)</li>
+<li>Power BI (dashboards interactifs)</li>
+<li>Excel (analyse avancée, TCD)</li>
+<li>Git/GitHub (versioning)</li>
+</ul>
+</div>
+
+<div class="competence-category">
+<h3> Soft Skills</h3>
+<ul class="competence-list">
+<li>Communication & vulgarisation</li>
+<li>Rigueur & méthodologie</li>
+<li>Esprit d'analyse</li>
+<li>Pédagogie</li>
+<li>Autonomie & proactivité</li>
+<li>Résolution de problèmes</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Projets Section -->
+<section id="projets">
+<div class="container">
+<h2>Mes 10 Projets Data Analyst</h2>
+
+<div class="projects-grid">
+<!-- Projet 2 -->
+<div class="project-card">
+<h3>P2 - Diagnostic Égalité Femmes-Hommes avec KNIME</h3>
+<p>
+<!-- 📝 AJOUTER : Description détaillée du projet (objectif, données, méthodologie, résultats) -->
+<strong></strong>  Création d’un workflow automatisé avec KNIME pour produire un rapport d’analyse sur l’égalité professionnelle femmes-hommes dans une entreprise de conseil.
+    Le projet inclut la collecte, le traitement, l’anonymisation partielle des données RH et la génération de graphiques pour 5 indicateurs clés, en conformité avec le RGPD.
+</p>
+<div class="project-tags">
+    <span class="project-tag">KNIME</span>
+    <span class="project-tag">Data Analytics</span>
+    <span class="project-tag">Visualisation</span>
+    <span class="project-tag">CSV</span>
+    <span class="project-tag">RH</span>
+    <span class="project-tag">RGPD</span>
+  </div>
+<div class="image-scroll" style="margin-top: 15px;">
+    <img src="img/ecartpromo.png" alt="Graphique écart promo" />
+    <img src="img/workflow.png" alt="Workflow projet" />
+    <img src="img/données.png" alt="Aperçu des données" />
+  </div>
+</div>
+
+<!-- Projet 3 -->
+<div class="project-card">
+<h3>P3 - Requêtage d'une Base de Données SQL</h3>
+<p>
+<!-- 📝 AJOUTER : Description détaillée -->
+<strong>À compléter :</strong> Mise en place de requêtes SQL complexes pour extraire et analyser des données métier.
+</p>
+<div class="project-tags">
+<span class="project-tag">SQL</span>
+<span class="project-tag">Base de données</span>
+</div>
+
+<div class="placeholder" style="margin-top: 20px;">
+<h4>📊 AJOUTER ICI</h4>
+<p>• Exemples de requêtes SQL<br>
+• Schéma de base de données<br>
+• Résultats d'analyses</p>
+</div>
+</div>
+
+<!-- Projet 4 -->
+<!-- Projet 4 -->
+<div class="project-card">
+  <h3> P4 — Analyse Exploratoire de Données de Santé</h3>
+  <p><strong>Objectif :</strong> Explorer des données de santé publique pour identifier des relations entre espérance de vie, dépenses de santé et autres facteurs socio-économiques.</p>
+  
+  <p><strong>Méthodologie :</strong><br>
+  • Nettoyage des données (valeurs manquantes, renommage, typage)<br>
+  • Analyse exploratoire : distributions, corrélations, boxplots<br>
+  • Visualisations entre espérance de vie, PIB, dépenses de santé</p>
+  
+  <p><strong>Résultat :</strong> Mise en évidence de corrélations entre développement et espérance de vie, avec identification des pays à risque sanitaire.</p>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">Pandas</span>
+    <span class="project-tag">DataViz</span>
+    <span class="project-tag">Santé Publique</span>
+  </div>
+  <div class="image-scroll">
+    <img src="img/cereale.png" alt="Graphique céréale">
+    <img src="img/EVOLUTION.png" alt="Évolution des indicateurs">
+    <img src="img/anneau.png" alt="Diagramme en anneau">
+    <img src="img/top10.png" alt="Top 10 pays espérance de vie">
+  </div>
+</div>
+</div>
+
+<!-- Projet 5 -->
+<div class="project-card">
+  <h3>P5 – Analyse Immobilière</h3>
+  <p>
+    <strong>Objectif :</strong> Structurer et analyser les données DVF/INSEE pour comprendre les dynamiques du marché.<br>
+    <strong>Réalisation :</strong> Schéma en 3NF, intégration dans SQLite, requêtes analytiques (prix/m², types de biens, zones).<br>
+    <strong>Résultat :</strong> Classements et indicateurs clés sur plus de 34 000 ventes.<br>
+    <strong>Compétences :</strong> SQL · Modélisation · Analyse de données
+  </p>
+<div class="project-images-scroll">
+  <img src="img/relationne.png" alt="Schéma relationnel">
+  <img src="img/requete.png" alt="Extrait de requête SQL">
+  <img src="img/table.png" alt="Vue d'une table SQL">
+</div>
+
+</div>
+
+<!-- Projet 6 -->
+<!-- Projet 9 - Analyse des stocks et ventes e-commerce -->
+<div class="project-card">
+  <h3>P6 - Analyse des Stocks et Ventes du site Bottleneck</h3>
+
+  <p><strong> Contexte & Problématique :</strong><br>
+  Bottleneck, une plateforme e-commerce, dispose de données issues de différentes sources (web, ERP). Le défi était de centraliser et croiser ces données pour <strong>suivre les ventes</strong>, <strong>contrôler les stocks</strong> et <strong>identifier les produits à fort potentiel</strong>.</p>
+
+  <p><strong>Travaux réalisés :</strong></p>
+  <ul>
+    <li>Importation et <strong>nettoyage de 3 fichiers Excel hétérogènes</strong> (web, erp, liaison).</li>
+    <li>Jointures complexes pour <strong>reconstituer une base exploitable</strong>.</li>
+    <li>Analyse des <strong>performances produits</strong> (CA, volume, marge) selon la taille, la couleur, la catégorie.</li>
+    <li>Visualisations dynamiques (timeline, histogrammes, heatmaps).</li>
+  </ul>
+
+  <p><strong> Indicateurs clés développés :</strong><br>
+  Taux de rupture, taux de disponibilité, panier moyen, marges par produit.</p>
+
+  <p><strong> Résultats :</strong><br>
+  Mise en place d’un outil d’aide à la décision pour <strong>anticiper les ruptures</strong>, <strong>optimiser les réassorts</strong> et <strong>orienter les actions commerciales</strong>.</p>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">Pandas</span>
+    <span class="project-tag">Excel</span>
+    <span class="project-tag">Data Cleaning</span>
+    <span class="project-tag">E-commerce</span>
+  </div>
+  
+<div class="image-carousel">
+  <img src="img/jointure.png" alt="Jointure des fichiers ERP et Web">
+  <img src="img/fusion.png" alt="Fusion et nettoyage des données">
+  <img src="img/repartition.png" alt="Analyse de la répartition des ventes">
+</div>
+
+</div>
+
+
+<!-- Projet 7 -->
+<!-- Projet 7 - Tableau de bord Power BI -->
+<div class="project-card">
+  <h3>P7 - Tableau de Bord Power BI : Pilotage de Projets</h3>
+
+  <p><strong>Contexte & Problématique :</strong><br>
+  Sanitoral, entreprise internationale, dispose d'un large volume de données projets mais manque de visibilité pour piloter son activité. Le défi : transformer des données brutes en outil d'aide à la décision pour trois niveaux hiérarchiques distincts (DG, Directeur Régional, Directeur Pays), chacun ayant des besoins différents (Stratégie vs Action).</p>
+
+  <p><strong>Objectifs :</strong><br>
+  • Centraliser les 3 indicateurs clés : <em>Coûts, Délais, Livrables</em>.<br>
+  • Mettre en place un système d'alerte automatique pour les dérives budgétaires (>15%).<br>
+  • Permettre une analyse "Drill-down" (du global vers le détail).</p>
+
+  <p><strong>La Solution Apportée :</strong><br>
+  J'ai conçu un <strong>tableau de bord interactif sur Power BI</strong> structuré en 3 niveaux de lecture :</p>
+  <ul>
+    <li><strong>Vue Exécutive (DG)</strong> : Cartographie mondiale des risques et matrice de corrélation (Coût vs Délai) pour identifier les projets critiques en un coup d'œil.</li>
+    <li><strong>Vue Analytique (Région)</strong> : Analyse comparative des budgets et des plannings (Graphique combiné Barres/Courbe) pour détecter les zones de sous-performance.</li>
+    <li><strong>Vue Opérationnelle (Pays)</strong> : Tableau de bord détaillé avec <em>mise en forme conditionnelle (DAX)</em> pour faire ressortir visuellement les alertes prioritaires et filtrage temporel dynamique.</li>
+  </ul>
+
+  <p><strong>Compétences & Outils :</strong><br>
+  • <strong>Outils :</strong> Power BI Desktop, Power Query.<br>
+  • <strong>Technique :</strong> Création de mesures DAX (écarts, ratios), modélisation de données.<br>
+  • <strong>UX/UI :</strong> Navigation interne (boutons), info-bulles, couleurs sémantiques (Rouge = Alerte).</p>
+
+  <div class="project-tags">
+    <span class="project-tag">Power BI</span>
+    <span class="project-tag">DAX</span>
+    <span class="project-tag">Data Visualization</span>
+    <span class="project-tag">UX/UI</span>
+  </div>
+  <div class="image-carousel">
+  <img src="img/vue1.png" alt="Vue 1 - Executive">
+  <img src="img/vue2.png" alt="Vue 2 - Analytique">
+  <img src="img/vue3.png" alt="Vue 3 - Opérationnelle">
+</div>
+
+</div>
+
+
+<!-- Projet 8 -->
+<!-- Projet 8 - Analyse des comportements d'achat -->
+<div class="project-card">
+  <h3>P8 - Analyse des Comportements d’Achat</h3>
+
+  <p><strong> Contexte & Objectif :</strong><br>
+  Analyse de données réelles (clients, produits, transactions) afin de comprendre les comportements d’achat, identifier les produits performants et segmenter la clientèle pour orienter les décisions business.</p>
+
+  <p><strong> Travaux réalisés :</strong></p>
+  <ul>
+    <li>Visualisation des ventes par sexe, catégorie de produits et saisonnalité.</li>
+    <li>Création d’indicateurs clés : panier moyen, chiffre d’affaires, fréquence d’achat.</li>
+    <li>Analyse de la concentration du chiffre d’affaires via une <strong>courbe de Lorenz</strong>.</li>
+    <li>Réalisation de <strong>tests statistiques</strong> pour identifier des relations significatives.</li>
+  </ul>
+
+  <p><strong> Analyses statistiques :</strong><br>
+  Tests du Chi², corrélation de Spearman et ANOVA pour détecter des dépendances entre variables clients, produits et comportements d’achat.</p>
+
+  <p><strong> Résultats & Recommandations :</strong><br>
+  Mise en évidence de segments clients clés et formulation de <strong>recommandations business ciblées</strong> (par âge, segment, type de produit) pour optimiser les ventes et les actions marketing.</p>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">Pandas</span>
+    <span class="project-tag">DataViz</span>
+    <span class="project-tag">Statistiques</span>
+  </div>
+  <div class="image-carousel">
+  <img src="img/repartition.png" alt="Répartition des ventes">
+  <img src="img/catranche.png" alt="Ventes par catégorie et tranche d'âge">
+  <img src="img/anova.png" alt="Résultats du test ANOVA">
+  <img src="img/courbelorenz.png" alt="Courbe de Lorenz - Concentration du CA">
+</div>
+
+</div>
+
+
+<!-- Projet 9 -->
+<!-- Projet 10 - Aide Humanitaire & Corrélations -->
+<div class="project-card">
+  <h3>P9 - Dashboard Power BI : Zones d'Urgence Humanitaire</h3>
+
+  <p><strong> Problématique :</strong><br>
+  Comment transformer des données brutes hétérogènes en un outil de pilotage capable de cibler les populations les plus vulnérables ?</p>
+
+  <p><strong> Solution :</strong><br>
+  Création d’un <strong>dashboard interactif Power BI</strong> permettant de croiser des données d’accès aux infrastructures d’eau avec des indicateurs de santé publique :</p>
+  <ul>
+    <li>Nettoyage et modélisation de données complexes (multi-sources).</li>
+    <li>Analyse de corrélation (Scatter Plot) pour prouver l’impact des infrastructures.</li>
+    <li>Filtres dynamiques : qualitatifs (régions) et quantitatifs (seuils de mortalité).</li>
+  </ul>
+
+  <p><strong> Résultat Clé :</strong><br>
+  Identification immédiate des zones critiques (ex: <em>Tchad &gt; 100 décès / 100k hab.</em>), permettant une <strong>priorisation stratégique des ressources</strong>.</p>
+
+  <div class="project-tags">
+    <span class="project-tag">Power BI</span>
+    <span class="project-tag">Data Cleaning</span>
+    <span class="project-tag">Humanitaire</span>
+    <span class="project-tag">Corrélations</span>
+  </div>
+  <div class="image-carousel">
+  <img src="img/vue4.png" alt="Carte des zones critiques">
+  <img src="img/vue5.png" alt="Analyse de corrélation">
+  <img src="img/vue6.png" alt="Analyse ">
+</div>
+
+</div>
+
+
+<!-- Projet 10 -->
+<!-- Projet 10 -->
+<div class="project-card">
+  <h3>P10 - Étude de Marché avec Python</h3>
+  <p>
+    Ce projet visait à analyser un panel de pays en utilisant des données socio-économiques et alimentaires afin d’identifier des opportunités d’exportation pour des produits à base de volaille. 
+    L’objectif était de regrouper les pays selon leurs similarités et de mettre en évidence des segments de marché intéressants.
+  </p>
+
+  <ul>
+    <li><strong>Objectif :</strong> Segmentation des pays pour identifier des cibles prioritaires.</li>
+    <li><strong>Démarche :</strong> Nettoyage des données, Analyse en Composantes Principales (ACP), clustering (CAH et K-means).</li>
+    <li><strong>Résultats :</strong> Visualisation des groupes de pays selon leurs indicateurs clés (économie, stabilité politique, consommation de volaille, etc.).</li>
+  </ul>
+
+  <p> Visualisations : scree plot, dendrogramme, scatter plot (par cluster).</p>
+  <p> Outils : Python, pandas, matplotlib, seaborn, scikit-learn.</p>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">Market Research</span>
+    <span class="project-tag">Clustering</span>
+    <span class="project-tag">ACP</span>
+  </div>
+ <div class="project-gallery">
+  <img src="img/map.png" alt="Carte des clusters K-means">
+  <img src="img/scatter.png" alt="Projection ACP des clusters">
+  <img src="img/correlation.png" alt="Cercle de corrélation ACP">
+  <img src="img/eboulis.png" alt="Graphique d’éboulis ACP">
+</div>
+</div>
+
+
+<!-- Projet 11 -->
+<!-- Projet 11 -->
+<div class="project-card">
+  <h3>P11 - Détection de Faux Billets avec Python</h3>
+  <p>
+    Développement d’un modèle de classification supervisée pour détecter automatiquement les faux billets à partir de caractéristiques physiques (diagonal, height, margin, etc.).
+    L’analyse comprend une phase d’exploration, une réduction de dimension via ACP (Analyse en Composantes Principales), la sélection d’un modèle, puis l’évaluation de ses performances.
+  </p>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">Machine Learning</span>
+    <span class="project-tag">scikit-learn</span>
+    <span class="project-tag">PCA</span>
+    <span class="project-tag">Classification</span>
+  </div>
+
+  <div class="project-content" style="margin-top: 20px;">
+    <h4> Résultats</h4>
+    <ul>
+      <li><strong>Modèle retenu :</strong> Régression Logistique</li>
+      <li><strong>Taux de précision :</strong> 94%</li>
+      <li><strong>Visualisation :</strong> ACP permettant une séparation claire des classes</li>
+    </ul>
+
+    <div class="project-images" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 20px;">
+  <img src="img/F1.png" alt="Visualisation ACP" style="width: 100%; border-radius: 8px;">
+  <img src="img/confusion.png" alt="Matrice de confusion" style="width: 100%; border-radius: 8px;">
+  <img src="img/length.png" alt="Longueur" style="width: 100%; border-radius: 8px;">
+</div>
+</div>
+
+</section>
+
+<!-- Dashboards Section -->
+<section id="dashboards">
+<div class="container">
+<h2>Dashboards Power BI</h2>
+
+<h3 style="color: #667eea; margin: 30px 0 20px 0;">Dashboard 1 : Veille Technologique</h3>
+<div class="placeholder dashboard">
+  <h4>Dashboard Power BI - Veille Technologique</h4>
+  <div style="margin-top: 20px;">
+    <img src="img/veille.png" alt="Dashboard Veille Technologique" style="width: 100%; max-width: 900px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: block; margin: 0 auto;">
+  </div>
+</div>
+</div>
+
+<h3 style="color: #667eea; margin: 50px 0 20px 0;">Dashboard 2 : Présentation Profil</h3>
+<div class="placeholder dashboard">
+<div class="placeholder dashboard">
+  <h4> Dashboard Power BI - Profil</h4>
+  <p>Visualisation interactive des compétences, projets et outils utilisés.</p>
+
+  <div style="margin-top: 20px;">
+    <img src="img/profil.png" alt="Dashboard Profil Power BI" style="width: 100%; max-width: 900px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: block; margin: 0 auto;">
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Formation Section -->
+<section id="formation">
+<div class="container">
+<h2>Vidéo de Formation</h2>
+<p style="font-size: 1.1rem; margin-bottom: 30px;">
+Démonstration de ma capacité à accompagner les équipes et à vulgariser des concepts techniques.
+</p>
+
+<div class="placeholder video">
+<div class="video-section">
+  <h4> Vidéo de Formation : Nettoyage des données avec Pandas en Python</h4>
+  <a href="https://www.loom.com/share/ed74a43d7ff641759ff60a67e3986fa8" target="_blank" style="display:inline-block; padding:12px 24px; background-color:#2563eb; color:#fff; border-radius:6px; text-decoration:none; font-weight:bold;">
+     Voir la vidéo sur Loom
+  </a>
+</div>
+</div>
+
+</div>
+
+<!-- Livrables Section -->
+<section id="livrables">
+<div class="container">
+<h2>Livrables du Projet Portfolio</h2>
+<p style="font-size: 1.1rem; margin-bottom: 30px;">
+Ensemble des documents produits dans le cadre de ce projet, démontrant ma maîtrise de la gestion de projet data.
+</p>
+
+<div class="projects-grid">
+<div class="project-card">
+  <h3> Carte Mentale</h3>
+  <p>Organisation visuelle des éléments du portfolio et des compétences à démontrer.</p>
+
+  <div style="margin-top: 15px;">
+    <img src="img/CARTEMENTALE.png" alt="Carte mentale du portfolio" style="width: 100%; max-width: 800px; display: block; margin: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+  </div>
+</div>
+
+
+<div class="project-card">
+  <h3>🎯 Analyse du Besoin Client</h3>
+  <p>Analyse de la problématique data d'Aéroworld et de leurs besoins en recrutement.</p>
+
+  <div style="margin-top: 15px;">
+    <a href="docs/Analyse_Besoin_Client_Aeroworld_Corporation.pdf" target="_blank" style="text-decoration: none; font-weight: bold; color: #3366cc;">
+      🔗 Consulter l'Analyse du Besoin (PDF)
+    </a>
+  </div>
+</div>
+
+
+<div class="project-card">
+  <h3>📄 Cahier des Charges</h3>
+  <p>Formalisation complète du projet portfolio avec objectifs, périmètre et livrables.</p>
+
+  <div style="margin-top: 15px;">
+    <a href="docs/Cahier_des_Charges_Projet_Portfolio_Data_Analyst_Aeroworld.pdf" target="_blank" style="text-decoration: none; font-weight: bold; color: #3366cc;">
+      🔗 Consulter le Cahier des Charges (PDF)
+    </a>
+  </div>
+</div>
+
+
+<div class="project-card">
+<h3>📅 Diagramme de Gantt</h3>
+<p>Planification temporelle du projet sur 30 jours avec toutes les phases et tâches.</p>
+<div class="placeholder" style="margin-top: 15px;">
+<h4>AJOUTER : Capture d'écran du Gantt</h4>
+<p>Diagramme déjà créé - faire une capture d'écran et l'ajouter ici</p>
+</div>
+</div>
+
+<div class="project-card">
+  <h3>🎨 Mock-ups des Dashboards</h3>
+  <p>Maquettes de conception des tableaux de bord avant développement.</p>
+
+  <div class="mockup-gallery" style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 300px;">
+      <img src="img/Capture d’écran_12-1-2026_231413_127.0.0.1.jpeg" alt="Mockup veille technologique" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+      <p style="text-align: center; margin-top: 8px; font-size: 14px;">Mock-up Veille</p>
+    </div>
+    <div style="flex: 1; min-width: 300px;">
+      <img src="img/presentationprofil.jpeg" alt="Mockup profil utilisateur" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+      <p style="text-align: center; margin-top: 8px; font-size: 14px;">Mock-up Profil</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="project-card">
+<h3>📚 Documentation Technique</h3>
+<p>Guides d'utilisation, procédures et bonnes pratiques.</p>
+<div class="placeholder" style="margin-top: 15px;">
+<h4>📝 À CRÉER : Documentation</h4>
+<div class="instructions">
+<h4>Contenu suggéré :</h4>
+<ul>
+<li>Guide d'utilisation des dashboards Power BI</li>
+<li>Procédure d'analyse de données standardisée</li>
+<li>Bonnes pratiques en data analysis</li>
+<li>FAQ utilisateurs</li>
+</ul>
+<p><strong>Format :</strong> Document PDF structuré avec captures d'écran</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact/CTA Section -->
+<section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+<div class="container" style="text-align: center;">
+<h2 style="color: white; border: none;">Posture de Consultant Data</h2>
+<p style="font-size: 1.2rem; margin: 20px 0; line-height: 1.8;">
+Mon approche combine expertise technique, rigueur méthodologique et capacité à challenger les besoins.
+Je ne me contente pas d'exécuter : j'analyse, je conseille et j'accompagne pour créer de la valeur à partir des données.
+</p>
+<div style="margin-top: 40px;">
+<h3 style="color: white; font-size: 1.5rem; margin-bottom: 20px;">Pourquoi Aéroworld ?</h3>
+<p style="font-size: 1.1rem; line-height: 1.8;">
+<!-- 📝 PERSONNALISER CE TEXTE -->
+L'opportunité de contribuer à des projets data à grande échelle dans l'industrie aéronautique représente
+un défi stimulant. La complexité des enjeux (sécurité, performance, innovation) et la dimension internationale
+d'Aéroworld correspondent parfaitement à mes ambitions professionnelles. Mon parcours polyvalent
+(infrastructure, IA, data) me permet d'appréhender les problématiques sous différents angles et d'apporter
+une vision globale aux projets.
+</p>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+<p>&copy; 2026 Sofian Bourhaba - Portfolio Data Analyst</p>
+<p style="margin-top: 10px; font-size: 0.9rem;">
+<!-- 📝 AJOUTER : Vos contacts -->
+Email : sofian.bourhaba@gmail.com | LinkedIn | GitHub
+</p>
+<p style="margin-top: 20px; font-size: 0.85rem; opacity: 0.8;">
+Portfolio créé dans le cadre de la candidature au poste de Chef de Projet Data Analyst chez Aéroworld Corporation
+</p>
+</div>
+</footer>
+
+</body>
+</html>
